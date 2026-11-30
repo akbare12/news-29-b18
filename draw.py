@@ -192,10 +192,6 @@ def scene(d, kind, x, y, w, h):
 # ---------------- data ----------------
 # n, place, region, topic, badge, headline, sub, source, callout, scene
 CARDS = [
-    (2, "Strait of Hormuz", "Middle East", "CONFLICT", "CLAIM",
-     "Iran's Guards say 3 tankers hit mines in Hormuz",
-     "Not verified: US says main lanes are clear. Sun 29 Nov.",
-     "Tasnim · Al Jazeera · CENTCOM", "3 TANKERS, IRAN SAYS", "hormuz"),
     (3, "Kyiv", "Eastern Europe", "DIPLOMACY", "CONFIRMED",
      "Zelensky offers a ceasefire on the current front line",
      "\u201cA very careful compromise,\u201d he says. About 08:00 UTC report.",
@@ -204,6 +200,10 @@ CARDS = [
      "Shenzhou-23 lands with Pakistan's first astronaut",
      "189 days in orbit for two of the three crew. 21:21 UTC landing.",
      "Xinhua · CMSA · RTHK", "LANDED 21:21 UTC", "shenzhou"),
+    (2, "Strait of Hormuz", "Middle East", "CONFLICT", "CLAIM",
+     "Iran's Guards say 3 tankers hit mines in Hormuz",
+     "Not verified: US says main lanes are clear. Sun 29 Nov.",
+     "Tasnim · Al Jazeera · CENTCOM", "3 TANKERS, IRAN SAYS", "hormuz"),
     (5, "Bern", "Europe", "REFERENDUM", "OFFICIAL",
      "Swiss voters ease limits on arms exports",
      "54.3% yes in the national referendum. 11:00 UTC polls close.",
@@ -220,14 +220,14 @@ CARDS = [
      "Drone strikes kill 14 civilians in Sudan",
      "14 dead: 8 in a car, 6 in a restaurant. Sun 29 Nov.",
      "AFP · Sudan Tribune", "14 KILLED", "sudan"),
-    (9, "Crete, Greece", "Europe", "MIGRATION", "OFFICIAL",
-     "Crete sees 2,027 migrant arrivals in one day",
-     "2,027 in 24 h, most this year, minister says. Sun 29 Nov.",
-     "Kathimerini · AA · Greek Herald", "2,027 ARRIVALS", "crete"),
     (10, "Shariatpur, Bangladesh", "South Asia", "UNREST", "CONFIRMED",
      "Lockdown clashes kill 2 in Bangladesh",
      "2 dead as Awami League lockdown begins. Sun 29 Nov.",
      "Dhaka Tribune · TBS · ANI", "2 KILLED", "bangladesh"),
+    (9, "Crete, Greece", "Europe", "MIGRATION", "OFFICIAL",
+     "Crete sees 2,027 migrant arrivals in one day",
+     "2,027 in 24 h, most this year, minister says. Sun 29 Nov.",
+     "Kathimerini · AA · Greek Herald", "2,027 ARRIVALS", "crete"),
     (11, "Bologna, Italy", "Europe", "SPORT", "OFFICIAL",
      "Italy beat Spain to win a 4th straight Davis Cup",
      "Italy 2-1 Spain, their 4th title in a row. About 22:00 UTC title won.",
@@ -351,7 +351,7 @@ def draw_hero(d, x, y, w, h):
     text(d, (x + 26, y + 5), "MADRID · EUROPE · ELECTION", F(10, bold=True), fill=RED)
     badge(d, x + w - 82, y + 5, "OFFICIAL", F(8, bold=True))
     # scene: parliament left, seat semicircle right
-    sy, sh = y + 22, 54
+    sy, sh = y + 22, 48
     d.rectangle([x + 1, sy, x + w - 1, sy + sh], fill=SKY)
     # parliament
     bx = x + 14
@@ -382,19 +382,19 @@ def draw_hero(d, x, y, w, h):
     hl = wrap(d, "Spain's right wins 186 of 350 seats; S\u00e1nchez concedes", F(17, bold=True), w - 16)
     for ln in hl:
         text(d, (x + 8, ty), ln, F(17, bold=True), fill=NAVY)
-        ty += 20
+        ty += 19
     text(d, (x + 8, ty + 1), "SEATS IN CONGRESS · 99.7% COUNTED · INTERIOR MINISTRY",
          F(9, bold=True), fill=GREY)
-    ty += 14
+    ty += 12
     # seat chips
     cxp = x + 8
     for label, col in (("PP 132 + UPN 2", (24, 84, 160)), ("Vox 52", (0, 140, 80)),
                        ("Others 48", (150, 150, 150)), ("PSOE 116", (200, 40, 40))):
         cxp = pill(d, cxp, ty, label, F(9, bold=True), bg=col, h=16, pad=6) + 5
-    ty += 19
+    ty += 17
     text(d, (x + 8, ty), "PP + ally UPN + Vox = 186 of 350 seats, a majority is 176.",
          F(11), fill=INK)
-    ty += 13
+    ty += 12
     text(d, (x + 8, ty), "WHY IT MATTERS: Ends S\u00e1nchez's 8 years in power; Congress meets 23 Dec.",
          F(10), fill=(60, 60, 60))
     text(d, (x + 8, y + h - 13), "Interior Ministry · RT\u00c9 · CNN · France 24",
@@ -409,13 +409,13 @@ def render():
     text(d, (8, 4), "THE WORLD IN ONE DAY", F(11, bold=True), fill=(255, 255, 255))
     text(d, (W - 8, 4), "43 STORIES · 12 REGIONS · 13 DRAWN SCENES", F(11, bold=True),
          fill=(255, 210, 90), anchor="ra")
-    # masthead
+    # masthead: dark navy band (contrast lever vs bright-header entries)
+    d.rectangle([0, 20, W, 90], fill=NAVY)
     text(d, (W // 2, 24), "Sunday 29 November 2026", F(40, bold=True, serif=True),
-         fill=NAVY, anchor="ma")
-    d.line([8, 68, W - 8, 68], fill=NAVY, width=2)
-    text(d, (W // 2, 72), "Spain swings right, Iran claims 3 tankers hit Hormuz mines, "
+         fill=(255, 255, 255), anchor="ma")
+    text(d, (W // 2, 70), "Spain swings right, Iran claims 3 tankers hit Hormuz mines, "
          "Zelensky offers a front-line ceasefire", F(14, serif=True, italic=True),
-         fill=DARKRED, anchor="ma")
+         fill=(255, 210, 90), anchor="ma")
     # UTC strip
     d.rectangle([8, 92, W - 8, 110], fill=CREAM, outline=(200, 190, 170), width=1)
     ux = 14
@@ -436,30 +436,22 @@ def render():
                             outline=(150, 140, 120), width=1)
         d.text((px + 6, py + 9), lab, font=F(9, bold=True), fill=NAVY, anchor="lm")
         px += w + 3
-    # two columns
-    col_y, col_h = 136, 566
+    # two columns: left hero + 3 cards + map; right 9 cards
+    col_y = 136
     lx, lw = 8, 496
     rx, rw = 520, 496
-    draw_hero(d, lx, col_y, lw, 196)
-    cy = col_y + 200
-    for c in CARDS[:6]:
+    draw_hero(d, lx, col_y, lw, 188)
+    cy = col_y + 192
+    for c in CARDS[:3]:
         draw_card(d, c, lx, cy, lw, 59)
-        cy += 61
-    draw_map(d, rx, col_y, rw, 168)
-    cy = col_y + 172
-    for c in CARDS[6:]:
+        cy += 60
+    draw_map(d, lx, cy, lw, 168)
+    cy = col_y
+    for c in CARDS[3:]:
         draw_card(d, c, rx, cy, rw, 59)
-        cy += 61
-    # KPI strip (right column bottom)
-    ky = col_y + 172 + 6 * 61 + 2
-    d.rectangle([rx, ky, rx + rw, ky + 32], fill=NAVY)
-    kx = rx + 6
-    for num, lab in KPI:
-        text(d, (kx, ky + 3), num, F(13, bold=True), fill=(255, 210, 90))
-        text(d, (kx, ky + 18), lab, F(7, bold=True), fill=(255, 255, 255))
-        kx += rw // 6
+        cy += 60
     # ALSO list
-    ay = col_y + col_h + 6
+    ay = col_y + 540 + 6
     text(d, (8, ay), "ALSO ON SUNDAY 29 NOVEMBER", F(12, bold=True), fill=NAVY)
     text(d, (W - 8, ay), "30 more stories, each with its source", F(10), fill=GREY, anchor="ra")
     d.line([8, ay + 16, W - 8, ay + 16], fill=NAVY, width=1)
@@ -469,10 +461,10 @@ def render():
         yy = by
         for n, head, src in items:
             text(d, (bx, yy), f"{n}  {head}  ({src})", F(11), fill=INK)
-            yy += 13
+            yy += 12
     # DATE CHECK
-    dy = by + 15 * 13 + 6
-    d.rectangle([8, dy, W - 8, dy + 30], outline=RED, width=2, fill=(255, 240, 240))
+    dy = by + 15 * 12 + 6
+    d.rectangle([8, dy, W - 8, dy + 28], outline=RED, width=2, fill=(255, 240, 240))
     d.rectangle([12, dy + 2, 12 + d.textlength("DATE CHECK", font=F(10, bold=True)) + 10, dy + 15],
                 fill=RED)
     text(d, (12 + 5, dy + 3), "DATE CHECK", F(10, bold=True), fill=(255, 255, 255))
@@ -482,8 +474,16 @@ def render():
          F(10), fill=INK)
     text(d, (14, dy + 17), "Not yet happened — Mon 30: Duterte ICC trial opens.",
          F(10), fill=INK)
+    # KPI strip (full width, below DATE CHECK)
+    ky = dy + 28 + 4
+    d.rectangle([8, ky, W - 8, ky + 32], fill=NAVY)
+    kx = 8 + 6
+    for num, lab in KPI:
+        text(d, (kx, ky + 3), num, F(13, bold=True), fill=(255, 210, 90))
+        text(d, (kx, ky + 18), lab, F(7, bold=True), fill=(255, 255, 255))
+        kx += (W - 16) // 6
     # footer HOW SURE
-    fy = dy + 36
+    fy = ky + 32 + 4
     d.line([8, fy, W - 8, fy], fill=NAVY, width=1)
     fx = 8
     text(d, (fx, fy + 4), "HOW SURE:", F(10, bold=True), fill=NAVY)
